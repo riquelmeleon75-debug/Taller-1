@@ -1,7 +1,7 @@
 ---
 title: "Taller evaluado: una pregunta a la ELSOC"
 subtitle: "Opción 5 · Reproducibilidad y Comunicación de Resultados · UDP 2026"
-author: "Ana Riquelme y Marcelo Fuentes"
+author: "Ana Riquelme y Marcelo uentes"
 date: today
 lang: es
 format:
@@ -47,12 +47,13 @@ La base tiene `r nrow(elsoc)` filas: `r length(unique(elsoc$idencuesta))` person
 #| label: preparar
 # INSTRUCCION = Complete cada espacio en blanco con los datos de SU opción (lámina «Las cinco opciones»)
 datos <- elsoc |>
-  filter(ola == "2018") |>                            # filtro: solo la ola asignada
-  select(sexo, respuesta = all_of("idpart")) |>         # subconjunto: sexo y la variable asignada
-  filter(!is.na(respuesta)) |>                          # filtro: sin respuestas vacías
-  mutate(grupo = if_else(respuesta %in% c("Ninguno"),    # categorías que forman el primer grupo
-                         "Sin identificación política",                      # un nombre suyo para el primer grupo
-                         "Con identificación política"))                     # un nombre suyo para el resto
+  filter(ola == "2018") |>
+  select(sexo, respuesta = all_of("idpart")) |>
+  filter(!is.na(respuesta)) |>
+  mutate(grupo = if_else(respuesta %in% c("Ninguno"),
+                         "Sin identificación partidaria",
+                         "Con identificación partidaria"),
+         grupo = factor(grupo, levels = c("Sin identificación partidaria", "Con identificación partidaria")))
 ```
 
 ## 4. Resultados
@@ -90,7 +91,7 @@ ggsave("_figures/grafico.png", grafico, width = 7, height = 4.5, dpi = 150)   # 
 
 Respondieron esta pregunta `r nrow(datos)` personas: `r sum(datos$sexo == "Hombre")` hombres y `r sum(datos$sexo == "Mujer")` mujeres.
 
-La ausencia de identificación política predomina tanto en hombres (61,8 %) como en mujeres (70,0 %). Por su parte, los hombres presentan una mayor identificación política (38,2 %) que las mujeres (30,0 %), observándose una diferencia descriptivamente moderada de 8,2 puntos porcentuales. Sin embargo, al no utilizar los ponderadores de la encuesta, los resultados describen a las personas analizadas y no pueden generalizarse directamente al conjunto de la población local.
+La ausencia de identificación partidaria predomina tanto en hombres (61,8 %) como en mujeres (70,0 %). Por su parte, los hombres presentan una mayor identificación partidaria (38,2 %) que las mujeres (30,0 %), observándose una diferencia de 8,2 puntos porcentuales. Sin embargo, al no utilizar los ponderadores de la encuesta, los resultados describen a las personas analizadas y no pueden generalizarse directamente al conjunto de la población en Chile.
 
 ## 5. Entorno
 
