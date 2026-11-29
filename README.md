@@ -22,3 +22,9 @@ Se bajo de <https://github.com/elsoc-coes/elsoc_ggplot/tree/master/1_input/data>
 - `_figures/`: el grafico del informe, `grafico.png`.
 - `_doc/`: `entorno.txt`, con el sistema operativo, la version de R y el idioma.
 - `DESCRIPTION`, `renv.lock`, `renv/` y `.Rprofile`: paquetes, versiones y su activacion.
+
+## Verificacion de reproducibilidad
+
+El proyecto original fue desarrollado con R 4.6.0.
+El analisis fue reproducido en un segundo computador con R 4.6.1 y renv 1.3.0, conservando el archivo renv.lock original.
+Se obtuvieron los mismos porcentajes de identificacion partidaria mediante renv::restore() y Render.
